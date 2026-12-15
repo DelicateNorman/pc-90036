@@ -60,3 +60,13 @@
   workspace material have been removed, long source excerpts replaced
   by their hashes, and the rendered preview replaced by an artifact pointer.
   Packaging and posting are outside the research extract.
+- 16:39–16:41 UTC. A post-submission review found an inward rounding
+  in the minimum-row cap. Compared the exact slice endpoint with the
+  old integer quotient and found 36 affected slices. Changed hi/4 to
+  (hi+3)/4. The earlier run is superseded, not relied upon.
+- 16:40–16:48 UTC. Re-ran the full corrected verification with 40 threads
+  and an alternate 64-slice verification with 36 threads and sanitizers,
+  removing the quarter cap. Both returned verified=true. The independent
+  Arb checks of the trigonometric, inverse and cap tables also passed.
+  Counts and reproduction details are in audit/README.md. Updated the
+  proof and PDF and inspected the revised rounding paragraph.

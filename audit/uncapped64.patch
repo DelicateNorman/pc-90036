@@ -1,0 +1,22 @@
+--- a/verify.cpp
++++ b/verify.cpp
+@@ -12 +12 @@
+-constexpr int NS=48;
++constexpr int NS=64;
+@@ -107 +107 @@
+-        if(!b.h[0].meet(0,min({(hi+3)/4,b.h[1].h,b.h[2].h,b.h[3].h})))return false;
++        if(!b.h[0].meet(0,min({hi,b.h[1].h,b.h[2].h,b.h[3].h})))return false;
+--- a/verify.py
++++ b/verify.py
+@@ -12 +12 @@
+-N = 48
++N = 64
+@@ -15 +15 @@
+-PREC = 10**16
++PREC = 10**28
+@@ -73 +73 @@
+-        subprocess.run(["g++","-std=c++17","-O3","-fopenmp",
++        subprocess.run(["g++","-std=c++17","-O3","-fopenmp","-fno-sanitize-recover=all","-fsanitize=signed-integer-overflow,integer-divide-by-zero,bounds,shift","-D_GLIBCXX_ASSERTIONS",
+@@ -76 +76 @@
+-    print('{"verified":true,"problem":"PC-90036","strict_upper":"21/50","slices":48}')
++    print('{"verified":true,"problem":"PC-90036","strict_upper":"21/50","slices":64}')

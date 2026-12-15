@@ -269,7 +269,11 @@ Every split includes the split point on both sides. Angles are in
 radians in the formulas below.
 
 **Contraction of boxes.** The verifier intersects with ordering and
-the interval for $\sum h_i$. It lower bounds $16 H^2\mathcal V$
+the interval for $\sum h_i$. If $b$ is the integer upper endpoint for
+$H\sum h_i$, then $H h_0\le b/4$ because row zero has the smallest energy.
+The coordinates are continuous. The integer upper endpoint must therefore
+be $\lceil b/4\rceil$ or larger, even though the grid indices are integers.
+It lower bounds $16 H^2\mathcal V$
 by summing the squared distances from the intervals for $4Hh_i$
 to that for $H\sum h_i$. It also uses the following cap for $h_i$
 in $[h_-,h_+]$, with $h_{\rm high}$ the common upper bound:

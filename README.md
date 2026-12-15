@@ -23,10 +23,21 @@ reduction in the proof, then run the full finite check from this directory:
 OMP_NUM_THREADS=40 python3 -I -B verify.py
 ```
 
+**Correction to the first release.** In the minimum-row contraction,
+the former integer division rounded an upper endpoint down. The current
+version rounds it up because the box represents a continuous interval.
+This matters in 36 of 48 slices. The corrected full replay below supersedes
+the initial output. The theorem and threshold are unchanged.
+
+An additional [64-slice run](audit/uncapped64.txt) drops the quarter-sum
+pruning rule entirely, increases the precision of the preprocessing and
+enables runtime arithmetic checks. It also excludes all boxes. See
+[audit instructions](audit/README.md) for the independent table check
+and reproduction of the alternate run.
+
 Tested with Python 3.12.3 and g++ 13.3 on Linux x86-64. Only Python's
 standard library, g++ with C++17 and OpenMP, and a writable temporary directory
-are needed. Adjust the thread count to available resources. The recorded run
-took about 4 min 15 s wall time (46 CPU-min). Several slices can take much
+are needed. Adjust the thread count to available resources. Several slices can take much
 longer than others; the program prints results after all workers finish.
 
 The Python driver derives rational bounds for 48 closed slices from the
@@ -35,8 +46,8 @@ input. Do not use the C++ program alone with external input. All boxes must
 be excluded, or the run fails. No timeout or unexamined leaf is counted as
 success. Floating arithmetic suggests separating directions and integer
 square roots; exact inequalities validate those choices. Different choices
-may change tree sizes. The recorded run covered 3,041,532,282 nodes and
-1,520,766,165 terminal boxes. Expected final line:
+may change tree sizes. The corrected run covered 3,041,628,200 nodes and
+1,520,814,124 terminal boxes. Expected final line:
 
 ```json
 {"verified":true,"problem":"PC-90036","strict_upper":"21/50","slices":48}

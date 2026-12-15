@@ -103,7 +103,8 @@ struct Slice {
             if(!b.d[i].meet(-cap[e.l],cap[e.l]))return false;
         }
         if(sum>variance)return false;
-        if(!b.h[0].meet(0,min({hi/4,b.h[1].h,b.h[2].h,b.h[3].h})))return false;
+        // h[0] is continuous, so the grid endpoint must round hi/4 up.
+        if(!b.h[0].meet(0,min({(hi+3)/4,b.h[1].h,b.h[2].h,b.h[3].h})))return false;
         for(int i=1;i<4;i++)if(!b.z[i].meet(b.z[i-1].l,P-b.z[1].l))return false;
         for(int i=2;i>0;i--)if(!b.z[i].meet(0,b.z[i+1].h))return false;
         if(b.chi.width()<P || b.ell.h<64){
