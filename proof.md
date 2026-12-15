@@ -2,7 +2,7 @@
 
 **Xinglang Zhang** (Independent Researcher) and **Zhiqing Cui** (HKUST)  
 Equal contributions (50% each), research supervision and computational resources.
-Research and writing assisted by OpenAI Codex (GPT-6).
+Research and writing assisted by OpenAI Codex (gpt-6.3-astra xhigh).
 
 ## Result
 

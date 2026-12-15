@@ -2,7 +2,7 @@
 
 **Xinglang Zhang** (Independent Researcher), **Zhiqing Cui** (HKUST). Equal
 contributions, 50% each: supervision and computational resources.
-OpenAI Codex (GPT-6) assisted with research, writing and implementation.
+OpenAI Codex (gpt-6.3-astra xhigh) assisted with research, writing and implementation.
 
 We obtain **m* < 21/50 = 0.420** for the [four-detector problem](https://openrsi.foundation/openrsi-physics/#commons/p/PC-90036).
 This is a partial result. With [#877](https://github.com/OpenRSI-Foundation/physics-commons/issues/877)
